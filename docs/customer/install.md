@@ -14,7 +14,7 @@ This page covers the Helm chart `oci://ghcr.io/zyvorai/charts/zeus-os`, version 
 | Permission to create cluster-wide roles | The chart installs a ClusterRole and a ClusterRoleBinding. |
 | Network access to `ghcr.io` | Or mirror the chart and image first: [Air-gapped install](../AIR_GAPPED_INSTALL.md). |
 
-Commands to install KubeVirt, CDI, the optional snapshot support, `kubectl` and `helm`: [Install the dependencies](https://github.com/zyvorai/zeus-os#install-the-dependencies).
+Commands to install KubeVirt, CDI, the optional snapshot support, `kubectl` and `helm`: [Install the dependencies](https://github.com/zyvorai/zeus-os-site#install-the-dependencies).
 
 The pod requests 100m CPU and 128Mi of memory and is limited to 500m and 256Mi.
 

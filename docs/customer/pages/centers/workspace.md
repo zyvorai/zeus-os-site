@@ -1,4 +1,4 @@
-# Resource Canvas
+# Resource map
 
 ## Purpose
 
@@ -14,7 +14,7 @@ Spatial map of compute, storage, networking, and AI entry points — click a nod
 ## How to get there
 
 - Route: `/workspace`
-- Nav: **Modules → Resource Canvas**
+- Nav: **Modules → Resource map**
 - Related: `/vms`, `/storage`, `/network-flow`, `/settings/ai-providers`
 
 ## Operate from the console (UX)

@@ -29,6 +29,13 @@ Plan, dry-run, and execute live VM migrations between nodes with pre-flight chec
 Use `https://<host>:30050/` (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.
 
 
+## Batch live migration
+
+Use **Batch migrate** on `/migrations` to move several VMs in one run: pick running VMs, set
+the concurrency limits, **Preview plan**, tick the review confirmation, then **Execute plan**.
+If anything changed since the preview, nothing starts and you get the updated plan. **Abort batch**
+stops new migrations only; running ones finish. Details: BATCH_MIGRATION.md.
+
 ## Related pages
 
 - [Nodes](../cluster/nodes.md)

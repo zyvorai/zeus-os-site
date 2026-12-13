@@ -8,7 +8,7 @@ Hub for the container layer under your Zeus virtual datacenter — cluster pulse
 
 - Check pod and node readiness at a glance
 - Jump to Pods, Services, or Nodes inventory
-- Open GitOps, catalog, MetalLB, or Task Center from one place
+- Open GitOps, catalog, MetalLB, or Tasks from one place
 - Operate Kubernetes Pro features gated by edition
 
 ## How to get there
@@ -33,5 +33,5 @@ Use `https://<host>:30050/` (NodePort) or your ingress URL — never publish lab
 ## Related pages
 
 - [Pods](../cluster/pods.md)
-- [Task Center](./tasks.md)
+- [Tasks](./tasks.md)
 - [Operators](../more/operators.md)

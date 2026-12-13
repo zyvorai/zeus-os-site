@@ -29,7 +29,7 @@
 <meta name="twitter:image:alt" content="Zeus OS: Every VM. One control plane. The window shows a real capture of the Zeus OS dashboard from a test cluster.">
 <link rel="stylesheet" href="assets/landing.css">
 <style>:root{--accent-btn:#0071e3;--accent-ink:#0071e3;--accent-grad-a:#ff7a1a;--accent-grad-b:#0071e3}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--accent-ink:#2997ff}}:root[data-theme="dark"]{--accent-ink:#2997ff}</style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Zeus OS","applicationCategory":"DeveloperApplication","operatingSystem":"Linux (Kubernetes), macOS (client app)","softwareVersion":"0.3.0","downloadUrl":"https://github.com/zyvorai/zeus-os/releases","url":"https://zyvorai.github.io/zeus-os/","description":"Zeus OS: the visual control plane for KubeVirt virtual machines and Kubernetes infrastructure. A web dashboard, terminal UI, CLI and API driven by one engine. Binaries, images, Helm chart and docs.","image":"https://zyvorai.github.io/zeus-os/social/og.png","publisher":{"@type":"Organization","name":"ZYVORAI LABS PRIVATE LIMITED","url":"https://zyvor.dev"},"offers":[{"@type":"Offer","name":"Zeus OS per node per year (India, incl. 18% GST)","price":"220999","priceCurrency":"INR","url":"https://zyvor.dev/buy"},{"@type":"Offer","name":"Zeus OS per node per year (outside India, excl. tax)","price":"2230","priceCurrency":"USD","url":"https://zyvor.dev/buy"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Zeus OS","applicationCategory":"DeveloperApplication","operatingSystem":"Linux (Kubernetes), macOS (client app)","softwareVersion":"0.3.0","downloadUrl":"https://github.com/zyvorai/zeus-os-site/releases","url":"https://zyvorai.github.io/zeus-os/","description":"Zeus OS: the visual control plane for KubeVirt virtual machines and Kubernetes infrastructure. A web dashboard, terminal UI, CLI and API driven by one engine. Binaries, images, Helm chart and docs.","image":"https://zyvorai.github.io/zeus-os/social/og.png","publisher":{"@type":"Organization","name":"ZYVORAI LABS PRIVATE LIMITED","url":"https://zyvor.dev"},"offers":[{"@type":"Offer","name":"Zeus OS per node per year (India, incl. 18% GST)","price":"220999","priceCurrency":"INR","url":"https://zyvor.dev/buy"},{"@type":"Offer","name":"Zeus OS per node per year (outside India, excl. tax)","price":"2230","priceCurrency":"USD","url":"https://zyvor.dev/buy"}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -93,7 +93,7 @@ kubectl port-forward svc/zeus-os 5050     # then open https://localhost:5050</co
 <div class="card"><h3>Mac app</h3><p>A native SwiftUI client for a running Zeus OS server. Requires macOS 27. Signed with a Developer ID and notarized by Apple. The download is not published at present; ask <a href="mailto:sales@zyvor.dev">sales@zyvor.dev</a>. Read the <a href="docs/macos/">Mac app guide</a>.</p></div>
 <div class="card"><h3>Live demo</h3><p>The public demo is unavailable at present. For a walkthrough write to <a href="mailto:sales@zyvor.dev">sales@zyvor.dev</a>.</p></div>
 </div>
-<p class="cta" style="margin-top:28px"><a class="btn primary" href="https://github.com/zyvorai/zeus-os/releases">Releases</a><a class="textlink" href="docs/customer/getting-started/">Getting started</a><a class="textlink" href="Zeus-OS-Client-Overview.pdf">Client overview (PDF)</a></p>
+<p class="cta" style="margin-top:28px"><a class="btn primary" href="https://github.com/zyvorai/zeus-os-site/releases">Releases</a><a class="textlink" href="docs/customer/getting-started/">Getting started</a><a class="textlink" href="Zeus-OS-Client-Overview.pdf">Client overview (PDF)</a></p>
 </section>
 
 <section class="pricing" id="licence" aria-labelledby="pricing-h">
@@ -103,7 +103,7 @@ kubectl port-forward svc/zeus-os 5050     # then open https://localhost:5050</co
 <p class="lead">Price: INR 2,20,999 per node per year incl. 18% GST in India (about US$2,230 excl. tax outside India). A free 30-day trial (proof of concept) is available: write to <a href="mailto:sales@zyvor.dev?subject=Zeus%20OS%20proof%20of%20concept">sales@zyvor.dev</a>.</p>
 <p class="fine">Prices: INR incl. 18% GST in India; US dollars excl. tax elsewhere (VAT, GST or sales tax added where applicable). Pay online by UPI, card or netbanking; international cards work (charged in rupees); or request a US-dollar invoice by bank transfer. Custom pricing: contact sales@zyvor.dev.</p>
 <p class="cta"><a class="btn primary" href="https://zyvor.dev/buy" rel="noopener">Buy Zeus OS</a><a class="btn ghost" href="mailto:sales@zyvor.dev?subject=Zeus%20OS%2030-day%20trial">Start 30-day trial</a></p>
-<p class="fine">This repository distributes binaries, container images, the Helm chart and documentation. It contains no source code. Commercial licensing and permissions: <a href="mailto:sales@zyvor.dev">sales@zyvor.dev</a>. <a href="https://github.com/zyvorai/zeus-os/blob/main/LICENSE">LICENSE</a>.</p>
+<p class="fine">This repository distributes binaries, container images, the Helm chart and documentation. It contains no source code. Commercial licensing and permissions: <a href="mailto:sales@zyvor.dev">sales@zyvor.dev</a>. <a href="https://github.com/zyvorai/zeus-os-site/blob/main/LICENSE">LICENSE</a>.</p>
   </div>
 </section>
 
@@ -116,12 +116,12 @@ kubectl port-forward svc/zeus-os 5050     # then open https://localhost:5050</co
 <details><summary>Are the costs real invoices?</summary><p>No. Cost pages use one price model that you configure and show estimates, not invoices. Unknown values are shown as unknown, never as zero.</p></details>
 <details><summary>What is the Mac app?</summary><p>A native macOS client for a running Zeus OS server, built with SwiftUI. It uses the same REST API as the web dashboard. Viewers get a read-only app; editors and admins see the write actions. It requires macOS 27. <a href="docs/macos/">Mac app guide</a>.</p></details>
 <details><summary>Is the source code available?</summary><p>No. This repository distributes binaries, container images, the Helm chart and documentation, and contains no source code. No open-source licence is granted.</p></details>
-<details><summary>How do I report a vulnerability?</summary><p>Privately, to security@zyvor.dev. See <a href="https://github.com/zyvorai/zeus-os/blob/main/SECURITY.md">SECURITY.md</a>.</p></details>
+<details><summary>How do I report a vulnerability?</summary><p>Privately, to security@zyvor.dev. See <a href="https://github.com/zyvorai/zeus-os-site/blob/main/SECURITY.md">SECURITY.md</a>.</p></details>
 </section>
 </main>
 <footer class="footer">
   <p><strong>Zeus OS</strong> · Binaries, images, Helm chart and docs. No source code.</p>
-  <p class="links"><a href="docs/">Docs</a><a href="https://github.com/zyvorai/zeus-os/releases">Releases</a><a href="docs/customer/install/">Install</a><a href="Zeus-OS-Client-Overview.pdf">Client overview</a><a href="https://github.com/zyvorai/zeus-os">GitHub</a><a href="https://github.com/zyvorai/zeus-os/blob/main/LICENSE">LICENSE</a><a href="https://github.com/zyvorai/zeus-os/blob/main/SECURITY.md">SECURITY</a><a href="mailto:sales@zyvor.dev">sales@zyvor.dev</a></p>
+  <p class="links"><a href="docs/">Docs</a><a href="https://github.com/zyvorai/zeus-os-site/releases">Releases</a><a href="docs/customer/install/">Install</a><a href="Zeus-OS-Client-Overview.pdf">Client overview</a><a href="https://github.com/zyvorai/zeus-os-site">GitHub</a><a href="https://github.com/zyvorai/zeus-os-site/blob/main/LICENSE">LICENSE</a><a href="https://github.com/zyvorai/zeus-os-site/blob/main/SECURITY.md">SECURITY</a><a href="mailto:sales@zyvor.dev">sales@zyvor.dev</a></p>
   <p>© ZYVORAI LABS PRIVATE LIMITED · <a href="https://zyvor.dev">zyvor.dev</a> · Zeus OS EULA</p>
 </footer>
 </body>

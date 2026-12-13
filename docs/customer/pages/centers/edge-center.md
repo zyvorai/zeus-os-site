@@ -34,4 +34,4 @@ Use `https://<host>:30050/` (NodePort) or your ingress URL — never publish lab
 
 - [Multi-Cluster](../../PAGE_INDEX.md) — `/multi-cluster`
 - [Settings](../settings/settings.md)
-- [Identity Center](./identity-center.md)
+- [Users & access](./identity-center.md)

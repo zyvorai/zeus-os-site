@@ -48,4 +48,4 @@ Use `https://<host>:30050/` (NodePort) or your ingress URL — never publish lab
 
 - [Using the Dashboard](../../using-the-dashboard.md)
 - [API Docs](../../PAGE_INDEX.md) — `/api-docs`
-- [Identity Center](../../PAGE_INDEX.md) — `/identity-center`
+- [Users & access](../../PAGE_INDEX.md) — `/identity-center`

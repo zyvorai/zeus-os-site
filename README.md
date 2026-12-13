@@ -18,7 +18,7 @@
 
 [![Documentation](https://img.shields.io/badge/Read_the_docs-1d1d1f?style=for-the-badge)](docs/customer/README.md)
 [![Install](https://img.shields.io/badge/Install-0071e3?style=for-the-badge)](docs/customer/install.md)
-[![Releases](https://img.shields.io/badge/Releases-63e6be?style=for-the-badge)](https://github.com/zyvorai/zeus-os/releases)
+[![Releases](https://img.shields.io/badge/Releases-63e6be?style=for-the-badge)](https://github.com/zyvorai/zeus-os-site/releases)
 
 [Client overview (PDF)](docs/Zeus-OS-Client-Overview.pdf)
 
@@ -44,7 +44,7 @@
 **Requirements:** a Kubernetes cluster with amd64 nodes and [KubeVirt](https://kubevirt.io) (and CDI for image import), `helm` 3.8+ (3.14+ to upgrade) and `kubectl` ([install them](#install-the-dependencies); [full list, upgrade and uninstall](docs/customer/install.md)). Optional: Velero, Cilium, PacketWolf / Netra, an OIDC, SAML or LDAP provider.
 
 > **This repository distributes binaries, container images, the Helm chart and documentation, and describes the native [Mac app](#mac-app). It contains no source code.**
-> <a id="status"></a>**Status: preview.** The Helm chart (`oci://ghcr.io/zyvorai/charts/zeus-os`) and the container image (`ghcr.io/zyvorai/zeus-os-web`) are public so you can try it, but there is no signed release yet: no checksums, signatures or SBOM. Watch [Releases](https://github.com/zyvorai/zeus-os/releases). Where a feature is partial, the product and its docs say so.
+> <a id="status"></a>**Status: preview.** The Helm chart (`oci://ghcr.io/zyvorai/charts/zeus-os`) and the container image (`ghcr.io/zyvorai/zeus-os-web`) are public so you can try it, but there is no signed release yet: no checksums, signatures or SBOM. Watch [Releases](https://github.com/zyvorai/zeus-os-site/releases). Where a feature is partial, the product and its docs say so.
 
 **Try it:** the public demo is unavailable at present. For a walkthrough or a trial write to [sales@zyvor.dev](mailto:sales@zyvor.dev).
 **Read:** the [docs](docs/customer/README.md): install, getting started, admin basics, enterprise SSO and a page-by-page guide.

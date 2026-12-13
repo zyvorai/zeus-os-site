@@ -7,7 +7,7 @@ Login and security event table sourced from `auth-audit.jsonl` on the Zeus OS da
 ## When to use it
 
 - Investigate failed or unexpected sign-ins
-- Support access reviews called out from Identity Center
+- Support access reviews called out from Users & access
 - Confirm auth events after enabling SSO or MFA
 - Export context for a security incident
 
@@ -32,6 +32,6 @@ Use `https://<host>:30050/` (NodePort) or your ingress URL — never publish lab
 
 ## Related pages
 
-- [Identity Center](./identity-center.md)
+- [Users & access](./identity-center.md)
 - [Security](../security/security.md)
 - [Settings](../settings/settings.md)

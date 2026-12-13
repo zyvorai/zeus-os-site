@@ -4,7 +4,7 @@ Every navigable dashboard page from `ui/src/navigation/navConfig.ts`.
 Deep how-to guides exist for primary journeys under [`pages/`](pages/README.md);
 this index covers the **full catalog** (including labs/integrate-tier screens).
 
-_Generated: 2026-10-21 · 135 pages_
+_Generated: 2026-12-04 · 135 pages_
 
 Regenerate: `node scripts/customer-docs/generate-page-index.mjs`
 
@@ -25,9 +25,9 @@ Regenerate: `node scripts/customer-docs/generate-page-index.mjs`
 | Logs Explorer | `/logs-explorer` | Log search and exploration. | [Open](pages/observe/logs-explorer.md) |
 | SLO Manager | `/slo-manager` | SLO definitions and burn-rate views. | [Open](pages/observe/slo-manager.md) |
 | Incident chat | `/incident-chat` | Collaborative incident chat (labs). | [Open](pages/observe/incident-chat.md) |
-| Ask Zyra | `/ask-zyra` | Operator page **Ask Zyra** at `/ask-zyra` — open from the sidebar or command palette. | — |
+| Ask Zyra | `/ask-zyra` | Ask questions about your cluster in plain language; same engine as the Ask Zyra panel. | [Open](pages/more/ask-zyra.md) |
 | AI Center | `/ai-center` | Operator page **AI Center** at `/ai-center` — open from the sidebar or command palette. | [Open](pages/more/ai-center.md) |
-| Forge (AI) | `/forge` | Operator page **Forge (AI)** at `/forge` — open from the sidebar or command palette. | [Open](pages/centers/forge.md) |
+| Forge | `/forge` | Operator page **Forge** at `/forge` — open from the sidebar or command palette. | [Open](pages/centers/forge.md) |
 | GPU Devices | `/gpu` | GPU device inventory for accelerated VMs. | [Open](pages/cluster/gpu.md) |
 | Anomaly Detector | `/anomaly-detector` | Metric and behavior anomaly detection. | [Open](pages/more/anomaly-detector.md) |
 | Auto-Remediation | `/auto-remediation` | Day-2 auto-remediation playbooks. | [Open](pages/more/auto-remediation.md) |
@@ -46,16 +46,16 @@ Regenerate: `node scripts/customer-docs/generate-page-index.mjs`
 | Page | Route | Purpose | Guide |
 |------|-------|---------|-------|
 | Security | `/security` | Security posture overview. | [Open](pages/security/security.md) |
-| Security operations | `/security?tab=operations` | Operator page **Security operations** at `/security?tab=operations` — open from the sidebar or command palette. | — |
+| Security operations | `/security?tab=operations` | Operator page **Security operations** at `/security?tab=operations` — open from the sidebar or command palette. | [Open](pages/security/security.md) |
 | Compliance | `/compliance` | Compliance checks and evidence. | [Open](pages/security/compliance.md) |
-| Compliance frameworks | `/compliance?tab=frameworks` | Operator page **Compliance frameworks** at `/compliance?tab=frameworks` — open from the sidebar or command palette. | — |
+| Compliance frameworks | `/compliance?tab=frameworks` | Operator page **Compliance frameworks** at `/compliance?tab=frameworks` — open from the sidebar or command palette. | [Open](pages/security/compliance.md) |
 | Certificates | `/certificates` | Certificate inventory and expiry. | [Open](pages/security/certificates.md) |
 | Change Approval | `/change-approval` | Gated change approval queue. | [Open](pages/security/change-approval.md) |
 | OPA Gatekeeper | `/opa` | OPA/Gatekeeper constraint overview. | [Open](pages/security/opa.md) |
 | Admission Control | `/admission-control` | Admission policy controls. | [Open](pages/security/admission-control.md) |
 | Image Scanning | `/image-scanning` | Vulnerability image scan results. | [Open](pages/security/image-scanning.md) |
 | External Secrets | `/external-secrets` | External Secrets Operator resources. | [Open](pages/security/external-secrets.md) |
-| Policies | `/cloudos-policies` | Operator page **Policies** at `/cloudos-policies` — open from the sidebar or command palette. | — |
+| Policies | `/cloudos-policies` | Platform policies: enable or disable each one and read live violations. | [Open](pages/security/cloudos-policies.md) |
 | CI/CD | `/cicd` | CI/CD pipeline views (integrate). | [Open](pages/more/cicd.md) |
 | GitOps | `/gitops` | GitOps sync status (integrate). | [Open](pages/more/gitops.md) |
 | ArgoCD | `/argocd` | Argo CD application overview (integrate). | [Open](pages/more/argocd.md) |
@@ -66,7 +66,7 @@ Regenerate: `node scripts/customer-docs/generate-page-index.mjs`
 | Deployment Strategies | `/deployment-strategies` | Deployment strategy catalog. | [Open](pages/more/deployment-strategies.md) |
 | Catalog | `/catalog` | Service / VM catalog browser. | [Open](pages/more/catalog.md) |
 | Marketplace | `/marketplace` | Operator page **Marketplace** at `/marketplace` — open from the sidebar or command palette. | [Open](pages/centers/marketplace.md) |
-| Automation | `/shortcuts` | Operator page **Automation** at `/shortcuts` — open from the sidebar or command palette. | — |
+| Automation | `/shortcuts` | Build and run one-click automations from a whitelist of safe actions. | [Open](pages/more/shortcuts.md) |
 | Workflows | `/workflows` | Automation workflow manager. | [Open](pages/run/workflows.md) |
 | Chaos Engineering | `/chaos-engineering` | Chaos experiments and safety rails. | [Open](pages/more/chaos-engineering.md) |
 | Performance Testing | `/perf-testing` | Performance testing campaigns. | [Open](pages/more/perf-testing.md) |
@@ -77,18 +77,18 @@ Regenerate: `node scripts/customer-docs/generate-page-index.mjs`
 | Webhook Tester | `/webhook-tester` | Test outbound webhooks. | [Open](pages/more/webhook-tester.md) |
 | Terminal | `/terminal` | In-browser cluster/pod terminal over WebSocket. | [Open](pages/more/terminal.md) |
 | Plugins | `/plugins` | Operator page **Plugins** at `/plugins` — open from the sidebar or command palette. | [Open](pages/centers/plugins.md) |
-| Resource Canvas | `/workspace` | Operator page **Resource Canvas** at `/workspace` — open from the sidebar or command palette. | [Open](pages/centers/workspace.md) |
+| Resource map | `/workspace` | Operator page **Resource map** at `/workspace` — open from the sidebar or command palette. | [Open](pages/centers/workspace.md) |
 | Widgets | `/widgets` | Customizable dashboard widgets. | [Open](pages/more/widgets.md) |
 | Debug | `/debug` | Debug tools for support cases. | [Open](pages/more/debug.md) |
 | Kernel Info | `/kernel` | Kernel / node kernel information. | [Open](pages/more/kernel.md) |
 | Settings | `/settings` | Configure appearance, security, backup/DR, AI providers, and API access. | [Open](pages/settings/settings.md) |
-| Identity Center | `/identity-center` | Operator page **Identity Center** at `/identity-center` — open from the sidebar or command palette. | [Open](pages/centers/identity-center.md) |
-| Users | `/identity-center?tab=users` | Operator page **Users** at `/identity-center?tab=users` — open from the sidebar or command palette. | — |
-| Auth Audit | `/identity-center?tab=review` | Operator page **Auth Audit** at `/identity-center?tab=review` — open from the sidebar or command palette. | — |
+| Users & access | `/identity-center` | Operator page **Users & access** at `/identity-center` — open from the sidebar or command palette. | [Open](pages/centers/identity-center.md) |
+| Users | `/identity-center?tab=users` | Operator page **Users** at `/identity-center?tab=users` — open from the sidebar or command palette. | [Open](pages/centers/identity-center.md) |
+| Auth Audit | `/identity-center?tab=review` | Operator page **Auth Audit** at `/identity-center?tab=review` — open from the sidebar or command palette. | [Open](pages/centers/identity-center.md) |
 | Tenancy | `/tenancy` | Multi-tenant namespace scoping. | [Open](pages/security/tenancy.md) |
 | Multi-Cluster | `/multi-cluster` | Multi-cluster fleet registration. | [Open](pages/more/multi-cluster.md) |
 | Edge Center | `/edge-center` | Operator page **Edge Center** at `/edge-center` — open from the sidebar or command palette. | [Open](pages/centers/edge-center.md) |
-| Provider Portal | `/provider-portal` | Operator page **Provider Portal** at `/provider-portal` — open from the sidebar or command palette. | — |
+| Provider Portal | `/provider-portal` | Per-tenant size and health for service providers (MSP edition). | [Open](pages/more/provider-portal.md) |
 | Status Page | `/status-page` | Public/internal status page builder. | [Open](pages/more/status-page.md) |
 | Support | `/support` | Operator page **Support** at `/support` — open from the sidebar or command palette. | [Open](pages/centers/support.md) |
 
@@ -108,7 +108,7 @@ Regenerate: `node scripts/customer-docs/generate-page-index.mjs`
 | Kubernetes | `/kubernetes` | Cluster pulse center (edition-gated) | [Open](pages/centers/kubernetes.md) |
 | VM Groups | `/vm-groups` | Logical VM cohorts and bulk operations | [Open](pages/centers/vm-groups.md) |
 | AI Center | `/ai-center` | AI SRE / advisors | [Open](pages/more/ai-center.md) |
-| Identity Center | `/identity-center` | SSO, MFA, access reviews | [Open](pages/centers/identity-center.md) |
+| Users & access | `/identity-center` | SSO, MFA, access reviews | [Open](pages/centers/identity-center.md) |
 | Developer Center | `/developer-center` | API, CLI, Terraform, webhooks | [Open](pages/centers/developer-center.md) |
 | Backup / DR | `/backup-dr` | Backup and DR center | [Open](pages/centers/backup-dr.md) |
 | Migration Factory | `/migration-factory` | Batch migration campaigns (links out to Transiva/h2kvm) | [Open](pages/centers/migration-factory.md) |
@@ -118,18 +118,17 @@ Regenerate: `node scripts/customer-docs/generate-page-index.mjs`
 | Plugins | `/plugins` | Plugin catalog (preview) | [Open](pages/centers/plugins.md) |
 | Forge | `/forge` | AI infrastructure workspace | [Open](pages/centers/forge.md) |
 | Workspace | `/workspace` | Infinite canvas multi-console workspace | [Open](pages/centers/workspace.md) |
-| Machine Firewall | `/network-flow?tab=firewall` | Host and VM firewall posture | — |
+| Machine Firewall | `/network-flow?tab=firewall` | Host and VM firewall posture | [Open](pages/more/network-flow.md) |
 | War Room | `/war-room` | Collaborative incident response surface | [Open](pages/centers/war-room.md) |
 | Time Machine | `/time-machine` | Cluster DVR / point-in-time flight recorder | [Open](pages/centers/time-machine.md) |
 | Approvals | `/approvals` | Pending action approval queue | [Open](pages/centers/approvals.md) |
 | Reports | `/reports` | Reports and exports center | [Open](pages/centers/reports.md) |
-| Task Center | `/tasks` | Long-running task tracking | [Open](pages/centers/tasks.md) |
+| Tasks | `/tasks` | Long-running task tracking | [Open](pages/centers/tasks.md) |
 | Support | `/support` | Support bundle and help | [Open](pages/centers/support.md) |
 | Auth Audit | `/auth-audit` | Authentication audit trail | [Open](pages/centers/auth-audit.md) |
-| Security Operations | `/security?tab=operations` | Security operations hub | — |
+| Security Operations | `/security?tab=operations` | Security operations hub | [Open](pages/security/security.md) |
 
 ## Related
 
 - [Customer docs home](README.md)
 - [Page-by-page guides](pages/README.md)
-- [Features](../FEATURES.md)
