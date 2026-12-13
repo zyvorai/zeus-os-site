@@ -25,7 +25,7 @@ Install with the Helm chart: [Install, upgrade and uninstall](install.md). Witho
 Resolution order on the server:
 
 1. `ZEUS_OS_NO_AUTH=1` — lab only
-2. `ZEUS_OS_API_KEY` — static bearer for API
+2. `ZEUS_OS_API_KEY` — static bearer for API (a blank value is ignored)
 3. `ZEUS_OS_AUTH=local|ldap|saml|oidc` — interactive login
 
 Enterprise detail: [Enterprise SSO](enterprise-sso.md).
@@ -81,14 +81,14 @@ Without a secure context, in-browser VNC will not work; serial console still can
 
 ## Multi-tenancy
 
-Namespaces may be labeled `zeus-os.io/tenant=<id>`. List APIs filter by tenant for scoped users. Configure tenants under **Tenancy** (`/tenancy`) and Identity Center.
+Namespaces may be labeled `zeus-os.io/tenant=<id>`. List APIs filter by tenant for scoped users. Configure tenants under **Tenancy** (`/tenancy`) and Users & access.
 
 ## What to hand customers after install
 
 1. Correct HTTPS URL (and the port that is *not* GuestKit/Machina).
 2. Login instructions for your auth mode.
 3. Link to this customer package: `docs/customer/README.md` (or the PDF set).
-4. Optional: the [feature list](../FEATURES.md).
+4. Optional: the Feature Guide.
 
 ## Health checks
 

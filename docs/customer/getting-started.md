@@ -32,7 +32,7 @@ Auth depends on how the deployment is configured:
 | SAML / OIDC | “Sign in with …” → identity provider |
 | Lab only | `ZEUS_OS_NO_AUTH` — no login (never use in production) |
 
-API automation uses bearer tokens / API keys from **Settings → API access** or Identity Center — not the guest OS password.
+API automation uses bearer tokens / API keys from **Settings → API access** or Users & access — not the guest OS password.
 
 Windows **RDP** prompts for the **guest** credentials, not your Zeus login.
 
@@ -114,7 +114,7 @@ API: `/api/v1` on the same host as the dashboard. OpenAPI lives under **Develope
 | VM operator | [Page guides — Core](pages/README.md#core) |
 | Platform admin | [Admin basics](admin-basics.md) |
 | Security / network | [PacketWolf](pages/more/packetwolf.md) |
-| Full capability map | [Features](../FEATURES.md) |
+| Full capability map | Feature Guide |
 
 ---
 

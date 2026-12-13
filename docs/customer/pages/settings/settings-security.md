@@ -35,5 +35,5 @@ Use `https://<host>:30050/` (NodePort) or your ingress URL — never publish lab
 - [Settings overview](./settings.md)
 - [Security](../security/security.md)
 - [Users](../security/users.md)
-- [Identity Center](../centers/identity-center.md)
+- [Users & access](../centers/identity-center.md)
 - [Admin basics](../../admin-basics.md)

@@ -33,5 +33,5 @@ Use `https://<host>:30050/` (NodePort) or your ingress URL — never publish lab
 ## Related pages
 
 - [Virtual Machines](../core/vms.md)
-- [Machine Finder](./infra-browser.md)
+- [Infrastructure browser](./infra-browser.md)
 - [Patch Center](./patch-center.md)

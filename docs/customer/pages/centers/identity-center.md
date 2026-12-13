@@ -1,4 +1,4 @@
-# Identity Center
+# Users & access
 
 ## Purpose
 
@@ -14,7 +14,7 @@ Landing hub for authentication and access governance — links to SSO, LDAP, MFA
 ## How to get there
 
 - Route: `/identity-center`
-- Nav: **Admin → Identity Center**
+- Nav: **Admin → Users & access**
 - Related: `/users`, `/auth-audit`, `/settings/security`, `/settings/api-access`
 
 ## Operate from the console (UX)

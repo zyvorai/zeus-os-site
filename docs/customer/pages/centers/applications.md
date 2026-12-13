@@ -34,4 +34,4 @@ Use `https://<host>:30050/` (NodePort) or your ingress URL — never publish lab
 
 - [Virtual Machines](../core/vms.md)
 - [Backup & DR](./backup-dr.md)
-- [Task Center](./tasks.md)
+- [Tasks](./tasks.md)

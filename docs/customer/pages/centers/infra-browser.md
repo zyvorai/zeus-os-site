@@ -1,4 +1,4 @@
-# Machine Finder
+# Infrastructure browser
 
 ## Purpose
 
@@ -14,7 +14,7 @@ Browse the datacenter → cluster → host → VM hierarchy, then jump into Mach
 ## How to get there
 
 - Route: `/infra-browser`
-- Nav: **Workspace → Machine Finder** (module label Infrastructure Browser)
+- Nav: **Workspace → Infrastructure browser** (module label Infrastructure browser)
 - Related: `/vms`, `/vm-groups`, `/topology`
 
 ## Operate from the console (UX)

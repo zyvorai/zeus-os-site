@@ -109,6 +109,7 @@ Every dashboard route, including screens without a deep guide, is listed in the
 | [Affinity Rules](security/affinity-rules.md) | Surfaces where your affinity and anti-affinity placement intent is not being honoured — which rule is violated, which VMs are affected, and on which node. |
 | [Certificates](security/certificates.md) | Tracks the TLS certificates in your cluster and how long each one has left, so an expiry never surprises you. Renewal can be triggered from the table. |
 | [Change Approval](security/change-approval.md) | A review queue for VM changes: destructive requests wait for a human approver, non-destructive ones are auto-approved, and every decision is recorded with a comment and a timestamp. |
+| [Policies](security/cloudos-policies.md) | See the platform policies in force, turn each one on or off, and read the violations they are raising right now. |
 | [Compliance](security/compliance.md) | Scores your VMs against Zeus OS policy checks and gives you a cluster grade, per-category pass rates, and a per-VM breakdown you can export as evidence. |
 | [External Secrets](security/external-secrets.md) | Monitor the `ExternalSecret` and `SecretStore` resources that pull credentials from Vault, cloud secret managers, and other providers into Kubernetes — with sync, validate, and delete actions. |
 | [Image Scanning](security/image-scanning.md) | Vulnerability posture for your container and VM images: critical, high, medium, and low counts per image, when each was last scanned, and the scan policies that decide pass or fail. |
@@ -141,6 +142,7 @@ Every dashboard route, including screens without a deep guide, is listed in the
 | [API Docs](more/api-docs.md) | Browsable REST reference for Zeus OS: live OpenAPI when available, plus categorized method/path descriptions for VMs, nodes, pods, and more. |
 | [API Playground](more/api-playground.md) | In-browser HTTP client for Zeus OS REST endpoints: pick a method and path, send authenticated requests, and inspect status, headers, and body. |
 | [ArgoCD](more/argocd.md) | Read-only dashboard of Argo CD Applications and Projects — sync and health status for GitOps workloads in the cluster. |
+| [Ask Zyra](more/ask-zyra.md) | Ask questions about your VMs, health, storage and incidents in plain language and get an answer grounded in your cluster. The page is the full-screen version of the Ask Zyra panel and uses the same engine. |
 | [Auto-Remediation](more/auto-remediation.md) | Day-2 playbooks and policy controls that respond to common VM failures — crash loops, node pressure migrations, and advisory rightsizing or PVC expansion — with optional closed-loop autonomy. |
 | [Catalog](more/catalog.md) | Infrastructure app catalog (Helm-oriented installs) for common day-2 stack pieces: browse categories, search apps, and trigger install. |
 | [Chaos Engineering](more/chaos-engineering.md) | Controlled fault experiments against VMs — primarily kill virt-launcher pods to validate recovery; other stress types are listed when a fault-injection backend is available. |
@@ -168,8 +170,10 @@ Every dashboard route, including screens without a deep guide, is listed in the
 | [Placement Advisor](more/placement-advisor.md) | Legacy nav entry for smart VM placement. The dashboard redirects this route to Placement, where node scoring and topology-manager recommendations live. |
 | [Placement](more/placement.md) | Heuristic node scores from live topology, plus topology-manager API recommendations, so you can pick a suitable host for VM CPU/memory and affinity needs. |
 | [Progressive Delivery](more/progressive-delivery.md) | Operate canary deployments and progressive rollouts — traffic weight, health signals, promote, and rollback — from one delivery dashboard. |
+| [Provider Portal](more/provider-portal.md) | For service providers running Zeus OS for several customers: one view of every tenant's size and health. |
 | [Resource Tags](more/resource-tagging.md) | Tag coverage and compliance for cluster resources: distribution of keys, untagged inventory, required-tag checks, and bulk apply. |
 | [Mesh Detail](more/service-mesh-detail.md) | Legacy nav entry for service-mesh detail. The dashboard redirects this route to Service Mesh, the Multus NAD and VM attachment inventory. |
+| [Shortcuts](more/shortcuts.md) | Build and run small automations from a fixed list of safe actions, without writing scripts. |
 | [Status Page](more/status-page.md) | Operator-facing fleet status board: overall operational / degraded / outage banner, per-VM health, and recent Warning events. |
 | [Terminal](more/terminal.md) | In-browser cluster shell: pick a pod/container, open an authenticated WebSocket session, and run commands with multi-tab support. |
 | [Topology Mgr](more/topology-manager.md) | Node topology detail for NUMA zones, CPU pins, device allocations, and topology policies — deeper than the live map on Topology. |
@@ -184,13 +188,13 @@ Every dashboard route, including screens without a deep guide, is listed in the
 | [Application Center](centers/applications.md) | Group VMs into business applications with workspace scoping, health pulse, and an inspector for protection and membership. |
 | [Approvals](centers/approvals.md) | Single inbox for decisions waiting on you — day-2 remediations pending approval and change requests. |
 | [Auth audit log](centers/auth-audit.md) | Login and security event table sourced from `auth-audit.jsonl` on the Zeus OS data volume (`ZEUS_OS_DATA_DIR`). |
-| [Backup & DR](centers/backup-dr.md) | Recovery Theatre hub — backup stats plus shortcuts to Velero, restore, snapshots, DR, and backup wizards. |
+| [Backup & DR](centers/backup-dr.md) | Backup & recovery hub — backup stats plus shortcuts to Velero, restore, snapshots, DR, and backup wizards. |
 | [Console Sessions](centers/console-sessions.md) | Legacy route that redirects to ConsoleHub’s active sessions tab. Bookmarks and Settings links still resolve. |
 | [Developer Center](centers/developer-center.md) | Operator and integrator hub for REST docs, API playground, CLI examples, webhooks, and plugin SDK entry points. |
 | [Edge Center](centers/edge-center.md) | Guidance hub for branch clusters, air-gapped operation, and sync or compliance posture tied to multi-cluster views. |
 | [Forge](centers/forge.md) | Native AI module hub — prompt handoff from AI Center, links to AI providers and GPU passthrough. Dedicated agent builder is not shipped on this page yet. |
-| [Identity Center](centers/identity-center.md) | Landing hub for authentication and access governance — links to SSO, LDAP, MFA, Users & RBAC, auth audit, and API tokens. |
-| [Machine Finder](centers/infra-browser.md) | Browse the datacenter → cluster → host → VM hierarchy, then jump into Machine Runway for fleet operations. |
+| [Users & access](centers/identity-center.md) | Landing hub for authentication and access governance — links to SSO, LDAP, MFA, Users & RBAC, auth audit, and API tokens. |
+| [Infrastructure browser](centers/infra-browser.md) | Browse the datacenter → cluster → host → VM hierarchy, then jump into Machine Runway for fleet operations. |
 | [Kubernetes Center](centers/kubernetes.md) | Hub for the container layer under your Zeus virtual datacenter — cluster pulse plus shortcuts to pods, services, nodes, and related day-2 tools. |
 | [Marketplace](centers/marketplace.md) | Browse and deploy VM templates and blueprints — search, OS and category filters, favorites, AI draft assist, and a deploy wizard. |
 | [Migration Command Center](centers/migration-factory.md) | VMware exit planning — migration waves, Transiva discovery handoff, preflight blockers, and wave readiness. Zeus OS does not perform VMware import itself. |
@@ -200,11 +204,11 @@ Every dashboard route, including screens without a deep guide, is listed in the
 | [Reports](centers/reports.md) | Executive and operational report catalog — shortcuts into health, protection, DR, security, network, cost, audit, and compliance exports. |
 | [Restore Wizard](centers/restore-wizard.md) | Guided Velero restore — select a completed backup, configure target namespace and PV restore, then monitor restore phase to completion. |
 | [Support](centers/support.md) | Operator support hub — download a redacted diagnostics bundle and jump to health, debug, API docs, audit, and terminal tools. |
-| [Task Center](centers/tasks.md) | Long-running operations inbox — migrations, backups, and platform jobs with status, progress, and cancel when supported. |
+| [Tasks](centers/tasks.md) | Long-running operations inbox — migrations, backups, and platform jobs with status, progress, and cancel when supported. |
 | [Time Machine](centers/time-machine.md) | Cluster DVR and per-VM flight recorder — scrub recorded state over time. Frames come from the server-side sampler ring buffer. |
 | [VM Groups](centers/vm-groups.md) | Label-based VM groups with bulk start, stop, and restart across matching members. |
 | [War Room](centers/war-room.md) | Live incident assembly — active incident, affected VMs and nodes, recommended actions, pending remediations, and a warning-event feed in one place. |
-| [Resource Canvas](centers/workspace.md) | Spatial map of compute, storage, networking, and AI entry points — click a node to open its window. |
+| [Resource map](centers/workspace.md) | Spatial map of compute, storage, networking, and AI entry points — click a node to open its window. |
 
 ## Settings
 
@@ -222,6 +226,6 @@ Every dashboard route, including screens without a deep guide, is listed in the
 
 ---
 
-157 guides. Regenerate this index with `node scripts/customer-docs/generate-guide-index.mjs`.
+161 guides. Regenerate this index with `node scripts/customer-docs/generate-guide-index.mjs`.
 
-Capability-oriented reference (not page-oriented): [Features](../../FEATURES.md).
+Capability-oriented reference (not page-oriented): Feature Guide.

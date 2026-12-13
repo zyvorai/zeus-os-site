@@ -381,6 +381,10 @@ complete page index.</p>
 <td>A review queue for VM changes: destructive requests wait for a human approver, non-destructive ones are auto-approved, and every decision is recorded with a comment and a timestamp.</td>
 </tr>
 <tr>
+<td>Policies</td>
+<td>See the platform policies in force, turn each one on or off, and read the violations they are raising right now.</td>
+</tr>
+<tr>
 <td>Compliance</td>
 <td>Scores your VMs against Zeus OS policy checks and gives you a cluster grade, per-category pass rates, and a per-VM breakdown you can export as evidence.</td>
 </tr>
@@ -485,6 +489,10 @@ complete page index.</p>
 <tr>
 <td>ArgoCD</td>
 <td>Read-only dashboard of Argo CD Applications and Projects — sync and health status for GitOps workloads in the cluster.</td>
+</tr>
+<tr>
+<td>Ask Zyra</td>
+<td>Ask questions about your VMs, health, storage and incidents in plain language and get an answer grounded in your cluster. The page is the full-screen version of the Ask Zyra panel and uses the same engine.</td>
 </tr>
 <tr>
 <td>Auto-Remediation</td>
@@ -595,12 +603,20 @@ complete page index.</p>
 <td>Operate canary deployments and progressive rollouts — traffic weight, health signals, promote, and rollback — from one delivery dashboard.</td>
 </tr>
 <tr>
+<td>Provider Portal</td>
+<td>For service providers running Zeus OS for several customers: one view of every tenant&#39;s size and health.</td>
+</tr>
+<tr>
 <td>Resource Tags</td>
 <td>Tag coverage and compliance for cluster resources: distribution of keys, untagged inventory, required-tag checks, and bulk apply.</td>
 </tr>
 <tr>
 <td>Mesh Detail</td>
 <td>Legacy nav entry for service-mesh detail. The dashboard redirects this route to Service Mesh, the Multus NAD and VM attachment inventory.</td>
+</tr>
+<tr>
+<td>Shortcuts</td>
+<td>Build and run small automations from a fixed list of safe actions, without writing scripts.</td>
 </tr>
 <tr>
 <td>Status Page</td>
@@ -649,7 +665,7 @@ complete page index.</p>
 </tr>
 <tr>
 <td>Backup &amp; DR</td>
-<td>Recovery Theatre hub — backup stats plus shortcuts to Velero, restore, snapshots, DR, and backup wizards.</td>
+<td>Backup & recovery hub — backup stats plus shortcuts to Velero, restore, snapshots, DR, and backup wizards.</td>
 </tr>
 <tr>
 <td>Console Sessions</td>
@@ -668,11 +684,11 @@ complete page index.</p>
 <td>Native AI module hub — prompt handoff from AI Center, links to AI providers and GPU passthrough. Dedicated agent builder is not shipped on this page yet.</td>
 </tr>
 <tr>
-<td>Identity Center</td>
+<td>Users & access</td>
 <td>Landing hub for authentication and access governance — links to SSO, LDAP, MFA, Users &amp; RBAC, auth audit, and API tokens.</td>
 </tr>
 <tr>
-<td>Machine Finder</td>
+<td>Infrastructure browser</td>
 <td>Browse the datacenter → cluster → host → VM hierarchy, then jump into Machine Runway for fleet operations.</td>
 </tr>
 <tr>
@@ -712,7 +728,7 @@ complete page index.</p>
 <td>Operator support hub — download a redacted diagnostics bundle and jump to health, debug, API docs, audit, and terminal tools.</td>
 </tr>
 <tr>
-<td>Task Center</td>
+<td>Tasks</td>
 <td>Long-running operations inbox — migrations, backups, and platform jobs with status, progress, and cancel when supported.</td>
 </tr>
 <tr>
@@ -728,7 +744,7 @@ complete page index.</p>
 <td>Live incident assembly — active incident, affected VMs and nodes, recommended actions, pending remediations, and a warning-event feed in one place.</td>
 </tr>
 <tr>
-<td>Resource Canvas</td>
+<td>Resource map</td>
 <td>Spatial map of compute, storage, networking, and AI entry points — click a node to open its window.</td>
 </tr>
 </tbody></table>
@@ -778,8 +794,8 @@ complete page index.</p>
 </tr>
 </tbody></table>
 <hr>
-<p>157 guides. Regenerate this index with <code>node scripts/customer-docs/generate-guide-index.mjs</code>.</p>
-<p>Capability-oriented reference (not page-oriented): Features.</p>
+<p>161 guides. Regenerate this index with <code>node scripts/customer-docs/generate-guide-index.mjs</code>.</p>
+<p>Capability-oriented reference (not page-oriented): Feature Guide.</p>
 <hr>
 <h2>Favorites</h2>
 <h3>Purpose</h3>
@@ -2976,6 +2992,11 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <li><strong>Success:</strong> Live inventory or job progress matches the deck line; you can navigate to a related center without re-auth.</li>
 </ol>
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
+<h3>Batch live migration</h3>
+<p>Use <strong>Batch migrate</strong> on <code>/migrations</code> to move several VMs in one run: pick running VMs, set
+the concurrency limits, <strong>Preview plan</strong>, tick the review confirmation, then <strong>Execute plan</strong>.
+If anything changed since the preview, nothing starts and you get the updated plan. <strong>Abort batch</strong>
+stops new migrations only; running ones finish. Details: BATCH_MIGRATION.md.</p>
 <h3>Related pages</h3>
 <ul>
 <li>Nodes</li>
@@ -3330,6 +3351,28 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <li>VMs</li>
 <li>Live Migrations</li>
 </ul>
+<hr>
+<h2>Policies</h2>
+<h3>Purpose</h3>
+<p>See the platform policies in force, turn each one on or off, and read the violations they are raising right now.</p>
+<h3>When to use it</h3>
+<ul>
+<li>Check which guardrails are enabled before a change window</li>
+<li>Find out why an action was flagged or blocked</li>
+<li>Disable a policy that does not apply to your estate (needs the right role)</li>
+</ul>
+<h3>How to get there</h3>
+<ul>
+<li>Route: <code>/cloudos-policies</code></li>
+<li>Related: <code>/admission-control</code>, <code>/opa</code>, <code>/compliance</code></li>
+</ul>
+<h3>Operate from the console (UX)</h3>
+<ol>
+<li>Open <code>/cloudos-policies</code>. The header shows how many policies exist, how many are enabled and how many are critical.</li>
+<li>If any are firing, <strong>Live policy violations</strong> lists them at the top; use the link on a violation to jump to the affected page.</li>
+<li>Each policy card shows its name and severity. Use <strong>Enabled / Disabled</strong> to toggle it; the card updates when the server confirms.</li>
+<li>With no policies configured, the page says &quot;No policies&quot;. Policies appear once they are configured.</li>
+</ol>
 <hr>
 <h2>Compliance</h2>
 <h3>Purpose</h3>
@@ -4086,6 +4129,31 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <li>GitOps</li>
 <li>VMs</li>
 </ul>
+<hr>
+<h2>Ask Zyra</h2>
+<h3>Purpose</h3>
+<p>Ask questions about your VMs, health, storage and incidents in plain language and get an answer grounded in your cluster. The page is the full-screen version of the Ask Zyra panel and uses the same engine.</p>
+<h3>When to use it</h3>
+<ul>
+<li>Ask &quot;which VMs are unhealthy?&quot; or &quot;why is this VM not starting?&quot; without hunting through pages</li>
+<li>Get a starting point for an incident before opening the detailed views</li>
+<li>Ask over your own repositories when the knowledge index is enabled (answers cite their sources)</li>
+</ul>
+<h3>How to get there</h3>
+<ul>
+<li>Route: <code>/ask-zyra</code></li>
+<li>Also: the Ask Zyra icon at the top right, or <code>⌘⇧A</code></li>
+<li>Link a question: <code>/ask-zyra?q=&lt;your question&gt;</code> opens the page and sends it</li>
+<li>Related: <code>/ai-center</code>, Settings → AI providers</li>
+</ul>
+<h3>Operate from the console (UX)</h3>
+<ol>
+<li>Open <code>/ask-zyra</code> and type a question in the box at the bottom of the conversation.</li>
+<li>Read the answer and any sources listed under it.</li>
+<li>The header shows which AI engine is answering. When no model is configured, Zyra says it is using the heuristic engine only, and answers are more generic. Configure a provider under Settings → AI providers, or point Zeus at Forge.</li>
+<li>Private repository snippets stay out of remote models unless an administrator allows it (<code>ZEUS_OS_KNOWLEDGE_ALLOW_LLM</code>).</li>
+</ol>
+<p>Answers are advice, not actions: Ask Zyra does not change the cluster.</p>
 <hr>
 <h2>Auto-Remediation</h2>
 <h3>Purpose</h3>
@@ -5019,6 +5087,29 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <li>CI/CD</li>
 </ul>
 <hr>
+<h2>Provider Portal</h2>
+<h3>Purpose</h3>
+<p>For service providers running Zeus OS for several customers: one view of every tenant&#39;s size and health.</p>
+<h3>When to use it</h3>
+<ul>
+<li>Check which tenants are healthy or degraded at a glance</li>
+<li>Watch capacity (CPU and memory) per tenant</li>
+<li>See how many approvals are waiting across tenants</li>
+</ul>
+<h3>How to get there</h3>
+<ul>
+<li>Route: <code>/provider-portal</code></li>
+<li>Needs the <strong>MSP</strong> edition; on other editions the route shows an upgrade notice instead of data.</li>
+<li>Related: <code>/tenancy</code>, <code>/change-approval</code></li>
+</ul>
+<h3>Operate from the console (UX)</h3>
+<ol>
+<li>Open <code>/provider-portal</code>. The top row shows the number of tenants, their namespaces, pending approvals and average health.</li>
+<li>The <strong>Tenant health</strong> table lists each tenant with its namespaces, CPU, memory and a health score.</li>
+<li>Where PacketWolf is connected, the first tenant&#39;s network posture is shown below the table.</li>
+<li>Tenant-scoped users do not see other tenants; this page is for platform administrators.</li>
+</ol>
+<hr>
 <h2>Resource Tags</h2>
 <h3>Purpose</h3>
 <p>Tag coverage and compliance for cluster resources: distribution of keys, untagged inventory, required-tag checks, and bulk apply.</p>
@@ -5086,6 +5177,29 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <li>Cilium CNI</li>
 <li>Network attachments</li>
 </ul>
+<hr>
+<h2>Shortcuts</h2>
+<h3>Purpose</h3>
+<p>Build and run small automations from a fixed list of safe actions, without writing scripts.</p>
+<h3>When to use it</h3>
+<ul>
+<li>Repeat the same operation across VMs or nodes (snapshot, restart, drain a node for maintenance)</li>
+<li>Notify on-call through a configured channel as the last step of a sequence</li>
+<li>Give teammates a one-click version of a runbook step</li>
+</ul>
+<h3>How to get there</h3>
+<ul>
+<li>Route: <code>/shortcuts</code> (listed as <strong>Automation</strong> in the Delivery group)</li>
+<li>Related: <code>/auto-remediation</code>, <code>/alerting</code> (notification channels)</li>
+</ul>
+<h3>Operate from the console (UX)</h3>
+<ol>
+<li>Open <code>/shortcuts</code> and pick a template or choose <strong>New shortcut</strong>.</li>
+<li>Add steps from the supported actions: snapshot, restart, start, live-migrate, cordon, evacuate and notify. Each step names its target, for example <code>vm:&lt;namespace&gt;/&lt;name&gt;</code>.</li>
+<li>Run it. Zeus does a preflight first, then runs the steps in order and <strong>stops at the first failure</strong>; the results panel shows each step.</li>
+<li>Stop and evacuate need a platform administrator and an explicit confirmation. Unknown action types fail loudly rather than being skipped.</li>
+<li>A <strong>notify</strong> step uses a channel from Alerting → Channels.</li>
+</ol>
 <hr>
 <h2>Status Page</h2>
 <h3>Purpose</h3>
@@ -5324,7 +5438,7 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <ul>
 <li>Virtual Machines</li>
 <li>Backup &amp; DR</li>
-<li>Task Center</li>
+<li>Tasks</li>
 </ul>
 <hr>
 <h2>Approvals</h2>
@@ -5367,7 +5481,7 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <h3>When to use it</h3>
 <ul>
 <li>Investigate failed or unexpected sign-ins</li>
-<li>Support access reviews called out from Identity Center</li>
+<li>Support access reviews called out from Users & access</li>
 <li>Confirm auth events after enabling SSO or MFA</li>
 <li>Export context for a security incident</li>
 </ul>
@@ -5390,14 +5504,14 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li>Identity Center</li>
+<li>Users & access</li>
 <li>Security</li>
 <li>Settings</li>
 </ul>
 <hr>
 <h2>Backup &amp; DR</h2>
 <h3>Purpose</h3>
-<p>Recovery Theatre hub — backup stats plus shortcuts to Velero, restore, snapshots, DR, and backup wizards.</p>
+<p>Backup & recovery hub — backup stats plus shortcuts to Velero, restore, snapshots, DR, and backup wizards.</p>
 <h3>When to use it</h3>
 <ul>
 <li>See total, completed, and failed backups at a glance</li>
@@ -5408,20 +5522,24 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <h3>How to get there</h3>
 <ul>
 <li>Route: <code>/backup-dr</code></li>
-<li>Nav: <strong>Monitoring → Backup &amp; DR</strong> (display name Recovery Theatre)</li>
+<li>Nav: <strong>Monitoring → Backup &amp; DR</strong> (display name Backup & recovery)</li>
 <li>Related: <code>/velero</code>, <code>/restore-wizard</code>, <code>/backup-wizard</code>, <code>/disaster-recovery</code></li>
 </ul>
 <h3>Operate from the console (UX)</h3>
 <ol>
 <li>Open <code>/backup-dr</code> from the sidebar, workspace switcher, or command palette (⌘K / Ctrl+K).</li>
-<li>Read the PageHead / deck line — confirm it matches: Recovery Theatre hub — backup stats plus shortcuts to Velero, restore, snapshots, DR, and backup wizards.</li>
+<li>Read the PageHead / deck line — confirm it matches: Backup & recovery hub — backup stats plus shortcuts to Velero, restore, snapshots, DR, and backup wizards.</li>
 <li>Prefer dry-run / plan when the UI offers it before mutating production.</li>
 <li>Start the wizard or job; watch progress and history panels.</li>
 <li>Confirm completion on the target inventory (VMs, snapshots, backup store).</li>
-<li><strong>Empty / fail:</strong> No data → check auth, namespace filter, and that required operators (KubeVirt/CDI/monitoring) are installed; purpose was: Recovery Theatre hub — backup stats plus shortcuts to Velero, restore, snapshots, DR, and backup wiz.</li>
+<li><strong>Empty / fail:</strong> No data → check auth, namespace filter, and that required operators (KubeVirt/CDI/monitoring) are installed; purpose was: Backup & recovery hub — backup stats plus shortcuts to Velero, restore, snapshots, DR, and backup wiz.</li>
 <li><strong>Success:</strong> Live inventory or job progress matches the deck line; you can navigate to a related center without re-auth.</li>
 </ol>
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
+<h3>Velero upgrade readiness</h3>
+<p>The <strong>Velero upgrade readiness</strong> card (admin role) runs a read-only check on demand: installed Velero and plugin versions,
+in-flight backups/restores, storage location health, schedules, and an upgrade plan. Unknown version combinations are shown
+as <code>unknown</code>. Zeus never upgrades Velero; see VELERO_UPGRADE.md.</p>
 <h3>Related pages</h3>
 <ul>
 <li>Velero</li>
@@ -5528,7 +5646,7 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <ul>
 <li>Multi-Cluster — <code>/multi-cluster</code></li>
 <li>Settings</li>
-<li>Identity Center</li>
+<li>Users & access</li>
 </ul>
 <hr>
 <h2>Forge</h2>
@@ -5544,7 +5662,7 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <h3>How to get there</h3>
 <ul>
 <li>Route: <code>/forge</code></li>
-<li>Nav: <strong>AI → Forge (AI)</strong> (workspace switcher AI tile also points here)</li>
+<li>Nav: <strong>AI → Forge</strong> (workspace switcher AI tile also points here)</li>
 <li>Related: <code>/ai-center</code>, <code>/settings/ai-providers</code>, <code>/gpu</code></li>
 </ul>
 <h3>Operate from the console (UX)</h3>
@@ -5565,7 +5683,7 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <li>GPU</li>
 </ul>
 <hr>
-<h2>Identity Center</h2>
+<h2>Users & access</h2>
 <h3>Purpose</h3>
 <p>Landing hub for authentication and access governance — links to SSO, LDAP, MFA, Users &amp; RBAC, auth audit, and API tokens.</p>
 <h3>When to use it</h3>
@@ -5578,7 +5696,7 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <h3>How to get there</h3>
 <ul>
 <li>Route: <code>/identity-center</code></li>
-<li>Nav: <strong>Admin → Identity Center</strong></li>
+<li>Nav: <strong>Admin → Users & access</strong></li>
 <li>Related: <code>/users</code>, <code>/auth-audit</code>, <code>/settings/security</code>, <code>/settings/api-access</code></li>
 </ul>
 <h3>Operate from the console (UX)</h3>
@@ -5599,7 +5717,7 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <li>Users &amp; RBAC — <code>/users</code></li>
 </ul>
 <hr>
-<h2>Machine Finder</h2>
+<h2>Infrastructure browser</h2>
 <h3>Purpose</h3>
 <p>Browse the datacenter → cluster → host → VM hierarchy, then jump into Machine Runway for fleet operations.</p>
 <h3>When to use it</h3>
@@ -5612,7 +5730,7 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <h3>How to get there</h3>
 <ul>
 <li>Route: <code>/infra-browser</code></li>
-<li>Nav: <strong>Workspace → Machine Finder</strong> (module label Infrastructure Browser)</li>
+<li>Nav: <strong>Workspace → Infrastructure browser</strong> (module label Infrastructure browser)</li>
 <li>Related: <code>/vms</code>, <code>/vm-groups</code>, <code>/topology</code></li>
 </ul>
 <h3>Operate from the console (UX)</h3>
@@ -5640,7 +5758,7 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <ul>
 <li>Check pod and node readiness at a glance</li>
 <li>Jump to Pods, Services, or Nodes inventory</li>
-<li>Open GitOps, catalog, MetalLB, or Task Center from one place</li>
+<li>Open GitOps, catalog, MetalLB, or Tasks from one place</li>
 <li>Operate Kubernetes Pro features gated by edition</li>
 </ul>
 <h3>How to get there</h3>
@@ -5663,7 +5781,7 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <h3>Related pages</h3>
 <ul>
 <li>Pods</li>
-<li>Task Center</li>
+<li>Tasks</li>
 <li>Operators</li>
 </ul>
 <hr>
@@ -5941,7 +6059,7 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <li>Developer Center</li>
 </ul>
 <hr>
-<h2>Task Center</h2>
+<h2>Tasks</h2>
 <h3>Purpose</h3>
 <p>Long-running operations inbox — migrations, backups, and platform jobs with status, progress, and cancel when supported.</p>
 <h3>When to use it</h3>
@@ -6039,7 +6157,7 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <h3>Related pages</h3>
 <ul>
 <li>Virtual Machines</li>
-<li>Machine Finder</li>
+<li>Infrastructure browser</li>
 <li>Patch Center</li>
 </ul>
 <hr>
@@ -6078,7 +6196,7 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <li>Time Machine</li>
 </ul>
 <hr>
-<h2>Resource Canvas</h2>
+<h2>Resource map</h2>
 <h3>Purpose</h3>
 <p>Spatial map of compute, storage, networking, and AI entry points — click a node to open its window.</p>
 <h3>When to use it</h3>
@@ -6091,7 +6209,7 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <h3>How to get there</h3>
 <ul>
 <li>Route: <code>/workspace</code></li>
-<li>Nav: <strong>Modules → Resource Canvas</strong></li>
+<li>Nav: <strong>Modules → Resource map</strong></li>
 <li>Related: <code>/vms</code>, <code>/storage</code>, <code>/network-flow</code>, <code>/settings/ai-providers</code></li>
 </ul>
 <h3>Operate from the console (UX)</h3>
@@ -6409,7 +6527,7 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <li>Settings overview</li>
 <li>Security</li>
 <li>Users</li>
-<li>Identity Center</li>
+<li>Users & access</li>
 <li>Admin basics</li>
 </ul>
 <hr>
@@ -6494,14 +6612,14 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <ul>
 <li>Using the Dashboard</li>
 <li>API Docs — <code>/api-docs</code></li>
-<li>Identity Center — <code>/identity-center</code></li>
+<li>Users & access — <code>/identity-center</code></li>
 </ul>
 <hr>
 <h2>Zeus OS — Complete page index</h2>
 <p>Every navigable dashboard page from <code>ui/src/navigation/navConfig.ts</code>.
 Deep how-to guides exist for primary journeys under <code>pages/</code>;
 this index covers the <strong>full catalog</strong> (including labs/integrate-tier screens).</p>
-<p><em>Generated: 2026-10-21 · 135 pages</em></p>
+<p><em>Generated: 2026-12-04 · 135 pages</em></p>
 <p>Regenerate: <code>node scripts/customer-docs/generate-page-index.mjs</code></p>
 <h3>Observe</h3>
 <table>
@@ -6594,8 +6712,8 @@ this index covers the <strong>full catalog</strong> (including labs/integrate-ti
 <tr>
 <td>Ask Zyra</td>
 <td><code>/ask-zyra</code></td>
-<td>Operator page <strong>Ask Zyra</strong> at <code>/ask-zyra</code> — open from the sidebar or command palette.</td>
-<td>—</td>
+<td>Ask questions about your cluster in plain language; same engine as the Ask Zyra panel.</td>
+<td>Open</td>
 </tr>
 <tr>
 <td>AI Center</td>
@@ -6604,9 +6722,9 @@ this index covers the <strong>full catalog</strong> (including labs/integrate-ti
 <td>Open</td>
 </tr>
 <tr>
-<td>Forge (AI)</td>
+<td>Forge</td>
 <td><code>/forge</code></td>
-<td>Operator page <strong>Forge (AI)</strong> at <code>/forge</code> — open from the sidebar or command palette.</td>
+<td>Operator page <strong>Forge</strong> at <code>/forge</code> — open from the sidebar or command palette.</td>
 <td>Open</td>
 </tr>
 <tr>
@@ -6702,7 +6820,7 @@ this index covers the <strong>full catalog</strong> (including labs/integrate-ti
 <td>Security operations</td>
 <td><code>/security?tab=operations</code></td>
 <td>Operator page <strong>Security operations</strong> at <code>/security?tab=operations</code> — open from the sidebar or command palette.</td>
-<td>—</td>
+<td>Open</td>
 </tr>
 <tr>
 <td>Compliance</td>
@@ -6714,7 +6832,7 @@ this index covers the <strong>full catalog</strong> (including labs/integrate-ti
 <td>Compliance frameworks</td>
 <td><code>/compliance?tab=frameworks</code></td>
 <td>Operator page <strong>Compliance frameworks</strong> at <code>/compliance?tab=frameworks</code> — open from the sidebar or command palette.</td>
-<td>—</td>
+<td>Open</td>
 </tr>
 <tr>
 <td>Certificates</td>
@@ -6755,8 +6873,8 @@ this index covers the <strong>full catalog</strong> (including labs/integrate-ti
 <tr>
 <td>Policies</td>
 <td><code>/cloudos-policies</code></td>
-<td>Operator page <strong>Policies</strong> at <code>/cloudos-policies</code> — open from the sidebar or command palette.</td>
-<td>—</td>
+<td>Platform policies: enable or disable each one and read live violations.</td>
+<td>Open</td>
 </tr>
 <tr>
 <td>CI/CD</td>
@@ -6821,8 +6939,8 @@ this index covers the <strong>full catalog</strong> (including labs/integrate-ti
 <tr>
 <td>Automation</td>
 <td><code>/shortcuts</code></td>
-<td>Operator page <strong>Automation</strong> at <code>/shortcuts</code> — open from the sidebar or command palette.</td>
-<td>—</td>
+<td>Build and run one-click automations from a whitelist of safe actions.</td>
+<td>Open</td>
 </tr>
 <tr>
 <td>Workflows</td>
@@ -6885,9 +7003,9 @@ this index covers the <strong>full catalog</strong> (including labs/integrate-ti
 <td>Open</td>
 </tr>
 <tr>
-<td>Resource Canvas</td>
+<td>Resource map</td>
 <td><code>/workspace</code></td>
-<td>Operator page <strong>Resource Canvas</strong> at <code>/workspace</code> — open from the sidebar or command palette.</td>
+<td>Operator page <strong>Resource map</strong> at <code>/workspace</code> — open from the sidebar or command palette.</td>
 <td>Open</td>
 </tr>
 <tr>
@@ -6915,22 +7033,22 @@ this index covers the <strong>full catalog</strong> (including labs/integrate-ti
 <td>Open</td>
 </tr>
 <tr>
-<td>Identity Center</td>
+<td>Users & access</td>
 <td><code>/identity-center</code></td>
-<td>Operator page <strong>Identity Center</strong> at <code>/identity-center</code> — open from the sidebar or command palette.</td>
+<td>Operator page <strong>Users & access</strong> at <code>/identity-center</code> — open from the sidebar or command palette.</td>
 <td>Open</td>
 </tr>
 <tr>
 <td>Users</td>
 <td><code>/identity-center?tab=users</code></td>
 <td>Operator page <strong>Users</strong> at <code>/identity-center?tab=users</code> — open from the sidebar or command palette.</td>
-<td>—</td>
+<td>Open</td>
 </tr>
 <tr>
 <td>Auth Audit</td>
 <td><code>/identity-center?tab=review</code></td>
 <td>Operator page <strong>Auth Audit</strong> at <code>/identity-center?tab=review</code> — open from the sidebar or command palette.</td>
-<td>—</td>
+<td>Open</td>
 </tr>
 <tr>
 <td>Tenancy</td>
@@ -6953,8 +7071,8 @@ this index covers the <strong>full catalog</strong> (including labs/integrate-ti
 <tr>
 <td>Provider Portal</td>
 <td><code>/provider-portal</code></td>
-<td>Operator page <strong>Provider Portal</strong> at <code>/provider-portal</code> — open from the sidebar or command palette.</td>
-<td>—</td>
+<td>Per-tenant size and health for service providers (MSP edition).</td>
+<td>Open</td>
 </tr>
 <tr>
 <td>Status Page</td>
@@ -7052,7 +7170,7 @@ this index covers the <strong>full catalog</strong> (including labs/integrate-ti
 <td>Open</td>
 </tr>
 <tr>
-<td>Identity Center</td>
+<td>Users & access</td>
 <td><code>/identity-center</code></td>
 <td>SSO, MFA, access reviews</td>
 <td>Open</td>
@@ -7115,7 +7233,7 @@ this index covers the <strong>full catalog</strong> (including labs/integrate-ti
 <td>Machine Firewall</td>
 <td><code>/network-flow?tab=firewall</code></td>
 <td>Host and VM firewall posture</td>
-<td>—</td>
+<td>Open</td>
 </tr>
 <tr>
 <td>War Room</td>
@@ -7142,7 +7260,7 @@ this index covers the <strong>full catalog</strong> (including labs/integrate-ti
 <td>Open</td>
 </tr>
 <tr>
-<td>Task Center</td>
+<td>Tasks</td>
 <td><code>/tasks</code></td>
 <td>Long-running task tracking</td>
 <td>Open</td>
@@ -7163,14 +7281,14 @@ this index covers the <strong>full catalog</strong> (including labs/integrate-ti
 <td>Security Operations</td>
 <td><code>/security?tab=operations</code></td>
 <td>Security operations hub</td>
-<td>—</td>
+<td>Open</td>
 </tr>
 </tbody></table>
 <h3>Related</h3>
 <ul>
 <li>Customer docs home</li>
 <li>Page-by-page guides</li>
-<li>Features</li>
+<li>Feature Guide</li>
 </ul>
 
 </main>

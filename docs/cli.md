@@ -9,7 +9,7 @@ There are two kinds of commands.
 | Kind | Commands | Talks to | Auth |
 |------|----------|----------|------|
 | Direct | `vm`, `snapshot`, `node`, `storage`, `guest` | the cluster, via your kubeconfig | your kubeconfig RBAC |
-| REST | `backup`, `template`, `network`, `tenant` | a running `zeus-os-web` (`--server`) | bearer token; tenancy, RBAC and audit apply |
+| REST | `backup`, `failover`, `template`, `network`, `tenant` | a running `zeus-os-web` (`--server`) | bearer token; tenancy, RBAC and audit apply |
 
 Every listing command accepts `-o table|json|yaml` (default `table`). `json`/`yaml` emit the
 full objects; `table` is a summary view.
@@ -78,6 +78,8 @@ zeus-os-cli backup list
 zeus-os-cli backup create nightly -n prod -n dev --ttl-hours 168
 zeus-os-cli backup restores
 zeus-os-cli backup restore nightly --map prod=prod-copy
+zeus-os-cli backup protection --rpo-hours 24 --strict   # per-VM recoverability verdicts (read-only)
+zeus-os-cli failover --reserve-pct 10 --strict             # can every VM restart after any single node failure?
 zeus-os-cli template list
 zeus-os-cli template get small-linux -n zeus      # -n only needed if the name exists in several namespaces
 zeus-os-cli network policies list -n prod

@@ -14,7 +14,7 @@ Native AI module hub — prompt handoff from AI Center, links to AI providers an
 ## How to get there
 
 - Route: `/forge`
-- Nav: **AI → Forge (AI)** (workspace switcher AI tile also points here)
+- Nav: **AI → Forge** (workspace switcher AI tile also points here)
 - Related: `/ai-center`, `/settings/ai-providers`, `/gpu`
 
 ## Operate from the console (UX)
