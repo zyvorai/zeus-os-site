@@ -37,7 +37,7 @@
 
 | Option | How |
 |---|---|
-| **Helm chart** (Kubernetes) | `oci://ghcr.io/zyvorai/charts/zeus-os` 0.5.0. [Install the dependencies](#install-the-dependencies), then follow the [Quickstart](#quickstart). |
+| **Helm chart** (Kubernetes) | `oci://ghcr.io/zyvorai/charts/zeus-os` 0.5.1. [Install the dependencies](#install-the-dependencies), then follow the [Quickstart](#quickstart). |
 | **Container image** | `ghcr.io/zyvorai/zeus-os-web`, pulled by the chart. Air-gapped clusters: [air-gapped install](docs/AIR_GAPPED_INSTALL.md). |
 | **Mac app** | A native client for a running Zeus OS server; requires macOS 27 on Apple silicon. The download is not attached to a release in this repository at present: ask [sales@zyvor.dev](mailto:sales@zyvor.dev). See the [Mac app guide](docs/macos.md) and [below](#mac-app). |
 
@@ -241,7 +241,7 @@ brew install virtctl   # optional
 ```bash
 # Kubernetes (Helm, OCI). The chart pulls ghcr.io/zyvorai/zeus-os-web and wires up cluster access.
 ZEUS_ADMIN_PASSWORD="$(openssl rand -hex 16)"
-helm install zeus-os oci://ghcr.io/zyvorai/charts/zeus-os --version 0.5.0 \
+helm install zeus-os oci://ghcr.io/zyvorai/charts/zeus-os --version 0.5.1 \
   --namespace zeus-os --create-namespace \
   --set config.dataVolumeType=pvc \
   --set-string config.localAuth.adminPassword="$ZEUS_ADMIN_PASSWORD"

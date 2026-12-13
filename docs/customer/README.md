@@ -11,7 +11,7 @@
 | Multi-page jobs (create, migrate, contain…) | [Common workflows](workflows.md) |
 | Look up any screen by route | [Complete page index](PAGE_INDEX.md) |
 | Deploy, auth, TLS, ports | [Admin basics](admin-basics.md) |
-| Browse capabilities by theme | Feature Guide |
+| Browse capabilities by theme | [Feature Guide](../zeus-os-customer-feature-guide.md) |
 | Report a problem | [sales@zyvor.dev](mailto:sales@zyvor.dev); security issues: security@zyvor.dev |
 
 ## Printable PDFs
