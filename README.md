@@ -80,25 +80,21 @@
 
 ## See it
 
-Real captures from a running Zeus OS lab (a small single-node cluster with one test VM, so counts are modest). Light theme shown; a Dark theme ships too. Every page is a flowing web page: big numbers, hairline sections and real data, with nothing boxed in or cut off. Unknown values show a dash, never an invented zero.
+Real captures from a running Zeus OS lab (a small single-node cluster with two test VMs, so counts are modest). Dark theme shown; a Light theme ships too. Every page is a flowing web page: big numbers, hairline sections and real data, with nothing boxed in or cut off. Unknown values show a dash, never an invented zero.
 
 ![Machines: every VM with its real console screenshot](docs-assets/screens/machines.jpg)
 
 **Machines.** Highlights, search and the one primary action on top; each VM shows its real console screenshot (a VM with none says so, instead of drawing a fake one). Click a VM to open its own full page.
 
-### Dark theme, in motion
+### Start a machine and log in
 
-| | |
-|---|---|
-| ![Home in the dark theme](docs-assets/screens/home-dark.jpg)<br>**Home.** Fleet status, an Ask Zyra brief built from signals Zeus already computed, and the headline numbers. | ![Machines in the dark theme](docs-assets/screens/machines-dark.jpg)<br>**Machines.** Same page, dark theme: large numerals, the real console screenshot, no boxes around sections. |
+![Stopping and starting a machine, watching it boot in the console, and logging in](docs-assets/motion/vm-start-console.gif)
 
-![Scrolling Home](docs-assets/motion/home.gif)
+Stop and start a machine from its own page, watch it boot in the live console, log in, and go back to the fleet. Recorded on the lab cluster; node names are masked in these captures.
 
-![Scrolling Machines](docs-assets/motion/machines.gif)
+![Home](docs-assets/screens/home-dark.jpg)
 
-![A machine as a full page: console, vitals, tabs](docs-assets/motion/vm-detail.gif)
-
-IP addresses and node names are masked in these captures.
+**Home.** Fleet status, an Ask Zyra brief built from signals Zeus already computed, and the headline numbers.
 
 ### More pages
 
