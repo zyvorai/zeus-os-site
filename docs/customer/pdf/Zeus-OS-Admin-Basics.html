@@ -168,7 +168,7 @@ kubectl -n zeus-os get pods,svc   # namespace may differ per chart
 <li>Install, upgrade and uninstall</li>
 </ul>
 <hr>
-<p>This page covers the Helm chart <code>oci://ghcr.io/zyvorai/charts/zeus-os</code>, version 0.5.0 (0.3.0 is also still available).</p>
+<p>This page covers the Helm chart <code>oci://ghcr.io/zyvorai/charts/zeus-os</code>, version 0.5.1 (0.3.0 is also still available).</p>
 <h2>Prerequisites</h2>
 <table>
 <thead>
@@ -179,7 +179,7 @@ kubectl -n zeus-os get pods,svc   # namespace may differ per chart
 </thead>
 <tbody><tr>
 <td>A Kubernetes cluster with <strong>amd64</strong> nodes</td>
-<td>The published image <code>ghcr.io/zyvorai/zeus-os-web:0.5.0</code> is built for <code>linux/amd64</code> only. There is no arm64 image.</td>
+<td>The published image <code>ghcr.io/zyvorai/zeus-os-web:0.5.1</code> is built for <code>linux/amd64</code> only. There is no arm64 image.</td>
 </tr>
 <tr>
 <td><a href="https://kubevirt.io">KubeVirt</a>, in phase <code>Deployed</code></td>
@@ -224,11 +224,11 @@ kubectl get storageclass
 </tr>
 </thead>
 <tbody><tr>
-<td>Helm chart <code>oci://ghcr.io/zyvorai/charts/zeus-os</code> 0.5.0</td>
+<td>Helm chart <code>oci://ghcr.io/zyvorai/charts/zeus-os</code> 0.5.1</td>
 <td>Yes, public</td>
 </tr>
 <tr>
-<td>Container image <code>ghcr.io/zyvorai/zeus-os-web</code> 0.5.0 (web dashboard and API)</td>
+<td>Container image <code>ghcr.io/zyvorai/zeus-os-web</code> 0.5.1 (web dashboard and API)</td>
 <td>Yes, public, amd64</td>
 </tr>
 <tr>
@@ -244,7 +244,7 @@ kubectl get storageclass
 <h2>Install</h2>
 <p>Generate the admin password (needs <code>openssl</code>) and install:</p>
 <pre><code class="language-bash">ZEUS_ADMIN_PASSWORD=&quot;$(openssl rand -hex 16)&quot;
-helm install zeus-os oci://ghcr.io/zyvorai/charts/zeus-os --version 0.5.0 \
+helm install zeus-os oci://ghcr.io/zyvorai/charts/zeus-os --version 0.5.1 \
   --namespace zeus-os --create-namespace \
   --set config.dataVolumeType=pvc \
   --set-string config.localAuth.adminPassword=&quot;$ZEUS_ADMIN_PASSWORD&quot;
@@ -268,9 +268,9 @@ kubectl -n zeus-os port-forward svc/zeus-os 5050
   --namespace zeus-os --reset-then-reuse-values
 kubectl -n zeus-os rollout status deployment/zeus-os
 </code></pre>
-<p>Do not use <code>--reuse-values</code>: it also keeps old defaults you never set. Upgrading from 0.3.0 that way would keep the cluster-wide Secret read permission (<code>rbac.helmReleases</code>, on by default in 0.3.0, off by default in 0.5.0). Without it the Helm page cannot list releases; set <code>rbac.helmReleases=true</code> if you want that page to work.</p>
-<p>What has been checked: re-running this upgrade on 0.3.0 kept the generated TLS certificate. An upgrade from 0.3.0 to 0.5.0 has not been tested.</p>
-<p>With 0.3.0 (not re-checked on 0.5.0), the server sets the <code>admin</code> password back to <code>config.localAuth.adminPassword</code> when it starts. If you change that password in the dashboard, update the Helm value too.</p>
+<p>Do not use <code>--reuse-values</code>: it also keeps old defaults you never set. Upgrading from 0.3.0 that way would keep the cluster-wide Secret read permission (<code>rbac.helmReleases</code>, on by default in 0.3.0, off by default in 0.5.1). Without it the Helm page cannot list releases; set <code>rbac.helmReleases=true</code> if you want that page to work.</p>
+<p>What has been checked: re-running this upgrade on 0.3.0 kept the generated TLS certificate. An upgrade from 0.3.0 to 0.5.1 has not been tested.</p>
+<p>With 0.3.0 (not re-checked on 0.5.1), the server sets the <code>admin</code> password back to <code>config.localAuth.adminPassword</code> when it starts. If you change that password in the dashboard, update the Helm value too.</p>
 <h2>Uninstall</h2>
 <pre><code class="language-bash">helm uninstall zeus-os --namespace zeus-os
 </code></pre>

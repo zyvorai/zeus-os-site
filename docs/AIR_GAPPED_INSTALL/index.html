@@ -4788,14 +4788,14 @@
 <p>Read the prerequisites in <a href="../customer/install/">Install, upgrade and uninstall</a> first; KubeVirt and CDI must already run in the enclave.</p>
 <h2 id="carry-the-chart-and-image-across">Carry the chart and image across</h2>
 <p>On a connected machine:</p>
-<pre><code class="language-bash">helm pull oci://ghcr.io/zyvorai/charts/zeus-os --version 0.5.0          # writes zeus-os-0.5.0.tgz
-docker pull --platform linux/amd64 ghcr.io/zyvorai/zeus-os-web:0.5.0
-docker save -o zeus-os-web-0.5.0.tar ghcr.io/zyvorai/zeus-os-web:0.5.0
+<pre><code class="language-bash">helm pull oci://ghcr.io/zyvorai/charts/zeus-os --version 0.5.1          # writes zeus-os-0.5.1.tgz
+docker pull --platform linux/amd64 ghcr.io/zyvorai/zeus-os-web:0.5.1
+docker save -o zeus-os-web-0.5.1.tar ghcr.io/zyvorai/zeus-os-web:0.5.1
 </code></pre>
 <p>Move both files into the enclave, then load the image and push it to your registry:</p>
-<pre><code class="language-bash">docker load -i zeus-os-web-0.5.0.tar
-docker tag ghcr.io/zyvorai/zeus-os-web:0.5.0 REGISTRY/zeus-os-web:0.5.0
-docker push REGISTRY/zeus-os-web:0.5.0
+<pre><code class="language-bash">docker load -i zeus-os-web-0.5.1.tar
+docker tag ghcr.io/zyvorai/zeus-os-web:0.5.1 REGISTRY/zeus-os-web:0.5.1
+docker push REGISTRY/zeus-os-web:0.5.1
 </code></pre>
 <h2 id="configure-engines-offline">Configure engines offline</h2>
 <p>Set explicit URLs — auto-discovery will not reach node IPs outside the enclave. Put what you need in <code>values-airgap.yaml</code>:</p>
@@ -4807,7 +4807,7 @@ docker push REGISTRY/zeus-os-web:0.5.0
   packetwolfTls: true
 </code></pre>
 <h2 id="deploy">Deploy</h2>
-<pre><code class="language-bash">helm install zeus-os ./zeus-os-0.5.0.tgz --namespace zeus-os --create-namespace \
+<pre><code class="language-bash">helm install zeus-os ./zeus-os-0.5.1.tgz --namespace zeus-os --create-namespace \
   --set image.repository=REGISTRY/zeus-os-web \
   --set config.dataVolumeType=pvc \
   --set-string config.localAuth.adminPassword='YOUR_PASSWORD'

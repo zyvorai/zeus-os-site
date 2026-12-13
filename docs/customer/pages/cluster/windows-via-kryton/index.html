@@ -5017,7 +5017,7 @@ make harden-lab H=&lt;host&gt; U=&lt;user&gt;
 <pre><code class="language-bash">TOKEN=$(ssh &lt;user&gt;@&lt;host&gt; 'cat ~/.kryton/lab.token')
 kubectl -n zeus-os create secret generic zeus-os-kryton-apikey \
   --from-literal=api-key=&quot;$TOKEN&quot; --dry-run=client -o yaml | kubectl apply -f -
-helm upgrade zeus-os oci://ghcr.io/zyvorai/charts/zeus-os --version 0.5.0 -n zeus-os --reuse-values \
+helm upgrade zeus-os oci://ghcr.io/zyvorai/charts/zeus-os --version 0.5.1 -n zeus-os --reuse-values \
   --set-string config.krytonUrl=http://&lt;host&gt;:9088 \
   --set-string config.krytonApiKeySecretName=zeus-os-kryton-apikey \
   --set-string config.krytonProject=default \
