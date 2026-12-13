@@ -1,12 +1,12 @@
 # Install, upgrade and uninstall
 
-This page covers the Helm chart `oci://ghcr.io/zyvorai/charts/zeus-os`, version 0.5.0 (0.3.0 is also still available).
+This page covers the Helm chart `oci://ghcr.io/zyvorai/charts/zeus-os`, version 0.5.1 (0.3.0 is also still available).
 
 ## Prerequisites
 
 | You need | Notes |
 |----------|-------|
-| A Kubernetes cluster with **amd64** nodes | The published image `ghcr.io/zyvorai/zeus-os-web:0.5.0` is built for `linux/amd64` only. There is no arm64 image. |
+| A Kubernetes cluster with **amd64** nodes | The published image `ghcr.io/zyvorai/zeus-os-web:0.5.1` is built for `linux/amd64` only. There is no arm64 image. |
 | [KubeVirt](https://kubevirt.io), in phase `Deployed` | Zeus OS operates KubeVirt; it does not install it. Tested on a single-node k3s cluster with KubeVirt v1.10.0. |
 | [CDI](https://github.com/kubevirt/containerized-data-importer) | For importing and uploading disk images. Tested with CDI v1.67.0. |
 | A StorageClass | For VM disks, and for the Zeus OS data volume (see below). |
@@ -33,8 +33,8 @@ kubectl get storageclass
 
 | Item | Available |
 |------|-----------|
-| Helm chart `oci://ghcr.io/zyvorai/charts/zeus-os` 0.5.0 | Yes, public |
-| Container image `ghcr.io/zyvorai/zeus-os-web` 0.5.0 (web dashboard and API) | Yes, public, amd64 |
+| Helm chart `oci://ghcr.io/zyvorai/charts/zeus-os` 0.5.1 | Yes, public |
+| Container image `ghcr.io/zyvorai/zeus-os-web` 0.5.1 (web dashboard and API) | Yes, public, amd64 |
 | Linux binary bundle, Mac app DMG | Not attached to a release in this repository at present. Ask [sales@zyvor.dev](mailto:sales@zyvor.dev). |
 | Terminal UI (`zeus-os`) and CLI (`zeus-os-cli`) | In the Linux binary bundles (amd64 and arm64) attached to each [release](https://github.com/zyvorai/zeus-os-site/releases), next to `zeus-os-web` and the web UI. The container image contains only the web server, `zeus-os-web`. Everything else on this page works without them. |
 
@@ -46,7 +46,7 @@ Generate the admin password (needs `openssl`) and install:
 
 ```bash
 ZEUS_ADMIN_PASSWORD="$(openssl rand -hex 16)"
-helm install zeus-os oci://ghcr.io/zyvorai/charts/zeus-os --version 0.5.0 \
+helm install zeus-os oci://ghcr.io/zyvorai/charts/zeus-os --version 0.5.1 \
   --namespace zeus-os --create-namespace \
   --set config.dataVolumeType=pvc \
   --set-string config.localAuth.adminPassword="$ZEUS_ADMIN_PASSWORD"
@@ -79,11 +79,11 @@ helm upgrade zeus-os oci://ghcr.io/zyvorai/charts/zeus-os --version NEW_VERSION 
 kubectl -n zeus-os rollout status deployment/zeus-os
 ```
 
-Do not use `--reuse-values`: it also keeps old defaults you never set. Upgrading from 0.3.0 that way would keep the cluster-wide Secret read permission (`rbac.helmReleases`, on by default in 0.3.0, off by default in 0.5.0). Without it the Helm page cannot list releases; set `rbac.helmReleases=true` if you want that page to work.
+Do not use `--reuse-values`: it also keeps old defaults you never set. Upgrading from 0.3.0 that way would keep the cluster-wide Secret read permission (`rbac.helmReleases`, on by default in 0.3.0, off by default in 0.5.1). Without it the Helm page cannot list releases; set `rbac.helmReleases=true` if you want that page to work.
 
-What has been checked: re-running this upgrade on 0.3.0 kept the generated TLS certificate. An upgrade from 0.3.0 to 0.5.0 has not been tested.
+What has been checked: re-running this upgrade on 0.3.0 kept the generated TLS certificate. An upgrade from 0.3.0 to 0.5.1 has not been tested.
 
-With 0.3.0 (not re-checked on 0.5.0), the server sets the `admin` password back to `config.localAuth.adminPassword` when it starts. If you change that password in the dashboard, update the Helm value too.
+With 0.3.0 (not re-checked on 0.5.1), the server sets the `admin` password back to `config.localAuth.adminPassword` when it starts. If you change that password in the dashboard, update the Helm value too.
 
 ## Uninstall
 
