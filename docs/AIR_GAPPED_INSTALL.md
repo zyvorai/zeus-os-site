@@ -9,17 +9,17 @@ Read the prerequisites in [Install, upgrade and uninstall](customer/install.md) 
 On a connected machine:
 
 ```bash
-helm pull oci://ghcr.io/zyvorai/charts/zeus-os --version 0.3.0          # writes zeus-os-0.3.0.tgz
-docker pull --platform linux/amd64 ghcr.io/zyvorai/zeus-os-web:0.3.0
-docker save -o zeus-os-web-0.3.0.tar ghcr.io/zyvorai/zeus-os-web:0.3.0
+helm pull oci://ghcr.io/zyvorai/charts/zeus-os --version 0.5.0          # writes zeus-os-0.5.0.tgz
+docker pull --platform linux/amd64 ghcr.io/zyvorai/zeus-os-web:0.5.0
+docker save -o zeus-os-web-0.5.0.tar ghcr.io/zyvorai/zeus-os-web:0.5.0
 ```
 
 Move both files into the enclave, then load the image and push it to your registry:
 
 ```bash
-docker load -i zeus-os-web-0.3.0.tar
-docker tag ghcr.io/zyvorai/zeus-os-web:0.3.0 REGISTRY/zeus-os-web:0.3.0
-docker push REGISTRY/zeus-os-web:0.3.0
+docker load -i zeus-os-web-0.5.0.tar
+docker tag ghcr.io/zyvorai/zeus-os-web:0.5.0 REGISTRY/zeus-os-web:0.5.0
+docker push REGISTRY/zeus-os-web:0.5.0
 ```
 
 ## Configure engines offline
@@ -38,7 +38,7 @@ config:
 ## Deploy
 
 ```bash
-helm install zeus-os ./zeus-os-0.3.0.tgz --namespace zeus-os --create-namespace \
+helm install zeus-os ./zeus-os-0.5.0.tgz --namespace zeus-os --create-namespace \
   --set image.repository=REGISTRY/zeus-os-web \
   --set config.dataVolumeType=pvc \
   --set-string config.localAuth.adminPassword='YOUR_PASSWORD'

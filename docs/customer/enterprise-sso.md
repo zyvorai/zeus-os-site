@@ -57,7 +57,7 @@ fallback — the login screen shows a toggle between the two, not a hidden URL.
    ```
 
    ```bash
-   helm upgrade zeus-os oci://ghcr.io/zyvorai/charts/zeus-os --version 0.3.0 \
+   helm upgrade zeus-os oci://ghcr.io/zyvorai/charts/zeus-os --version 0.5.0 \
      --namespace zeus-os --reuse-values -f oidc-values.yaml
    ```
 

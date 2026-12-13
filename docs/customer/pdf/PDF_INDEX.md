@@ -1,6 +1,6 @@
 # Zeus OS customer PDFs
 
-Generated: 2026-12-04
+Generated: 2026-12-13
 
 Rebuild: `node scripts/customer-docs/build-customer-pdfs.mjs`
 

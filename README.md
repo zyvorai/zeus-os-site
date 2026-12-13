@@ -37,14 +37,14 @@
 
 | Option | How |
 |---|---|
-| **Helm chart** (Kubernetes) | `oci://ghcr.io/zyvorai/charts/zeus-os` 0.3.0. [Install the dependencies](#install-the-dependencies), then follow the [Quickstart](#quickstart). |
+| **Helm chart** (Kubernetes) | `oci://ghcr.io/zyvorai/charts/zeus-os` 0.5.0. [Install the dependencies](#install-the-dependencies), then follow the [Quickstart](#quickstart). |
 | **Container image** | `ghcr.io/zyvorai/zeus-os-web`, pulled by the chart. Air-gapped clusters: [air-gapped install](docs/AIR_GAPPED_INSTALL.md). |
 | **Mac app** | A native client for a running Zeus OS server; requires macOS 27 on Apple silicon. The download is not attached to a release in this repository at present: ask [sales@zyvor.dev](mailto:sales@zyvor.dev). See the [Mac app guide](docs/macos.md) and [below](#mac-app). |
 
 **Requirements:** a Kubernetes cluster with amd64 nodes and [KubeVirt](https://kubevirt.io) (and CDI for image import), `helm` 3.8+ (3.14+ to upgrade) and `kubectl` ([install them](#install-the-dependencies); [full list, upgrade and uninstall](docs/customer/install.md)). Optional: Velero, Cilium, PacketWolf / Netra, an OIDC, SAML or LDAP provider.
 
 > **This repository distributes binaries, container images, the Helm chart and documentation, and describes the native [Mac app](#mac-app). It contains no source code.**
-> <a id="status"></a>**Status: preview.** The Helm chart (`oci://ghcr.io/zyvorai/charts/zeus-os`) and the container image (`ghcr.io/zyvorai/zeus-os-web`) are public so you can try it, but there is no signed release yet: no checksums, signatures or SBOM. Watch [Releases](https://github.com/zyvorai/zeus-os-site/releases). Where a feature is partial, the product and its docs say so.
+> <a id="status"></a>**Status: preview.** The Helm chart (`oci://ghcr.io/zyvorai/charts/zeus-os`) and the container image (`ghcr.io/zyvorai/zeus-os-web`) are public so you can try it, but there is no signed release yet: release bundles come with `SHA256SUMS`, but there are no signatures or SBOM. Watch [Releases](https://github.com/zyvorai/zeus-os-site/releases). Where a feature is partial, the product and its docs say so.
 
 **Try it:** the public demo is unavailable at present. For a walkthrough or a trial write to [sales@zyvor.dev](mailto:sales@zyvor.dev).
 **Read:** the [docs](docs/customer/README.md): install, getting started, admin basics, enterprise SSO and a page-by-page guide.
@@ -241,7 +241,7 @@ brew install virtctl   # optional
 ```bash
 # Kubernetes (Helm, OCI). The chart pulls ghcr.io/zyvorai/zeus-os-web and wires up cluster access.
 ZEUS_ADMIN_PASSWORD="$(openssl rand -hex 16)"
-helm install zeus-os oci://ghcr.io/zyvorai/charts/zeus-os --version 0.3.0 \
+helm install zeus-os oci://ghcr.io/zyvorai/charts/zeus-os --version 0.5.0 \
   --namespace zeus-os --create-namespace \
   --set config.dataVolumeType=pvc \
   --set-string config.localAuth.adminPassword="$ZEUS_ADMIN_PASSWORD"
@@ -249,7 +249,7 @@ echo "admin password: $ZEUS_ADMIN_PASSWORD"   # store it in your password manage
 kubectl -n zeus-os rollout status deployment/zeus-os
 ```
 
-Keep `config.dataVolumeType=pvc`: with the 0.3.0 chart's default (`hostPath`) the server does not start on a fresh node. The chart refuses to install without an admin password: set one as above, or point `config.localAuth.adminPasswordSecretRef` at a Secret.
+Keep `config.dataVolumeType=pvc`: with the chart's default (`hostPath`) the server does not start on a fresh node. The chart refuses to install without an admin password: set one as above, or point `config.localAuth.adminPasswordSecretRef` at a Secret.
 
 **First sign-in:** open the dashboard as shown below and sign in as `admin` with the password you generated. If you lost it, `helm -n zeus-os get values zeus-os` shows the value you passed; 0.3.0 sets the `admin` password back to that value every time it starts.
 
